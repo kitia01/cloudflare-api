@@ -1,6 +1,8 @@
 package com.cloudflare.apiboot.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.cloudflare.apiboot.vo.DnsVo;
+
+import java.util.List;
 
 /**
  * @Description: TODO
@@ -9,5 +11,11 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface IDnsService {
 
+    public String listDnsRecords() throws Exception;
+
     public void updateCname(String name, String target, boolean proxied) throws Exception;
+
+    public List<DnsVo> getCname(String name) throws Exception;
+
+    void delegateToHuaweiDns(String name) throws Exception;
 }
